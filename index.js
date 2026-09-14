@@ -12,6 +12,9 @@ const port = process.env.PORT || 3000;
 const publicDir = path.join(__dirname, 'public');
 const isProduction = process.env.NODE_ENV === 'production';
 
+// Disable Express fingerprinting
+app.disable('x-powered-by');
+
 /* Render once, at boot. profile.json is the only content source, so the
  * pages are plain strings in memory from here on — no filesystem or JSON
  * work on the request path, and no way for the page to disagree with the
@@ -64,6 +67,13 @@ app.use(helmet({
         },
     },
 }));
+
+// Restrict browser features
+app.use((req, res, next) => {
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()');
+    next();
+});
+
 app.use(compression());
 
 const sendPage = (html) => (req, res) => res.type('html').send(html);
