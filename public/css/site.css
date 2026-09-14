@@ -219,39 +219,50 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   4. Thesis & Lead (Hero Section)
+   4. Professional Record & Architecture (Hero / Top Section)
    -------------------------------------------------------------------------- */
-.thesis-section {
-  padding-top: clamp(4.5rem, 10vh, 7rem);
-  padding-bottom: clamp(3rem, 7vh, 5rem);
+.record-section {
+  padding-top: clamp(4.5rem, 9vh, 6.5rem);
+  padding-bottom: clamp(4rem, 8vh, 6rem);
+}
+
+.record-main-title {
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--sys-ink);
+  margin-bottom: 2.25rem;
 }
 
 .thesis-lead {
   max-width: var(--measure);
+  margin-bottom: 3.5rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--sys-border);
 }
 
 .thesis-byline {
   font-family: var(--font-mono);
   font-size: 0.85rem;
   color: var(--sys-muted);
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
 }
 
 .thesis-title {
-  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-size: clamp(1.75rem, 3.2vw, 2.4rem);
   font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
   color: var(--sys-ink);
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.25rem;
 }
 
 .thesis-body {
-  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  font-size: clamp(1.02rem, 1.3vw, 1.18rem);
   font-weight: 400;
   line-height: 1.65;
   color: var(--sys-ink-subtle);
-  margin-bottom: 2.5rem;
+  margin-bottom: 2rem;
 }
 
 .thesis-actions {
@@ -560,13 +571,8 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   7. Professional Record & Credentials
+   7. Professional Record Details Layout
    -------------------------------------------------------------------------- */
-.record-section {
-  padding: clamp(4rem, 8vh, 6rem) 0;
-  border-top: 1px solid var(--sys-border);
-}
-
 .record-layout {
   display: grid;
   grid-template-columns: 1.25fr 1fr;
