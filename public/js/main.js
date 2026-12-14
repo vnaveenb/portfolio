@@ -1,207 +1,96 @@
-/* ==========================================================================
-   naveenb.dev — Industrial Systems Monograph Client Logic
-   ========================================================================== */
+const root = document.documentElement;
+const theme = document.querySelector('.theme');
+const menu = document.querySelector('.menu-toggle');
+const nav = document.querySelector('#nav');
 
-const $ = (sel, root = document) => root.querySelector(sel);
-const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+theme.hidden = false;
+theme.setAttribute('aria-pressed', root.dataset.theme === 'dark');
+theme.addEventListener('click', () => {
+    const dark = root.dataset.theme !== 'dark';
+    root.dataset.theme = dark ? 'dark' : 'light';
+    theme.setAttribute('aria-pressed', dark);
+    try { localStorage.setItem('theme', root.dataset.theme); } catch { /* Private browsing */ }
+});
 
-const PROFILE = (() => {
-    try { return JSON.parse($('#profile').textContent); }
-    catch { return null; }
-})();
+function toggleMenu(open) {
+    menu.setAttribute('aria-expanded', open);
+    nav.classList.toggle('open', open);
+    if (open) nav.querySelector('a').focus({preventScroll: true});
+}
+menu.addEventListener('click', () => toggleMenu(!nav.classList.contains('open')));
+document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) toggleMenu(false);
+});
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav.classList.contains('open')) {
+        toggleMenu(false);
+        menu.focus();
+    }
+});
+document.querySelector('.navigation').addEventListener('focusout', event => {
+    if (!event.currentTarget.contains(event.relatedTarget)) toggleMenu(false);
+});
 
-/* --------------------------------------------------------------------------
-   1. Systems Domain Filtering
-   -------------------------------------------------------------------------- */
-function initDomainFilter() {
-    const filterButtons = $$('.filter-btn');
-    const systemEntries = $$('.sys-entry');
-    if (!filterButtons.length || !systemEntries.length) return;
+const time = document.querySelector('.time');
+if (time) {
+    const clock = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit',
+    });
+    const tick = () => { time.textContent = clock.format(new Date()) + ' IST'; };
+    tick();
+    setInterval(tick, 15000);
+}
 
-    filterButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const filter = btn.dataset.filter;
-
-            filterButtons.forEach(b => {
-                b.classList.remove('is-active');
-                b.setAttribute('aria-selected', 'false');
-            });
-            btn.classList.add('is-active');
-            btn.setAttribute('aria-selected', 'true');
-
-            systemEntries.forEach(entry => {
-                const category = entry.dataset.category;
-                const matches = filter === 'all' || category === filter;
-                entry.classList.toggle('is-hidden', !matches);
-            });
+if (typeof HTMLDialogElement !== 'undefined') {
+    document.querySelectorAll('[data-open]').forEach(link => {
+        const dialog = document.getElementById(link.dataset.open);
+        dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', event => {
+            if (event.target === dialog) dialog.close();
+        });
+        link.setAttribute('aria-haspopup', 'dialog');
+        link.addEventListener('click', event => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            dialog.showModal();
         });
     });
 }
 
-/* --------------------------------------------------------------------------
-   2. Section Scroll Spy
-   -------------------------------------------------------------------------- */
-function initScrollSpy() {
-    const links = $$('.console-nav__links a[href^="#"]');
-    if (!links.length || !('IntersectionObserver' in window)) return;
-
-    const targets = links
-        .map(a => document.getElementById(a.getAttribute('href').slice(1)))
-        .filter(Boolean);
-
-    const spy = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            links.forEach(a => a.classList.remove('is-active'));
-            const activeLink = links.find(a => a.getAttribute('href') === `#${entry.target.id}`);
-            if (activeLink) activeLink.classList.add('is-active');
+if (document.querySelector('#projects')) {
+    const sections = [document.querySelector('#projects'), document.querySelector('#experience')];
+    let activeIndex;
+    const links = [...nav.querySelectorAll('a')];
+    function updateNav() {
+        const index = sections.filter(section => section.getBoundingClientRect().top < innerHeight * .35).length;
+        if (index === activeIndex) return;
+        activeIndex = index;
+        links.forEach((link,i) => {
+            if (index === i) link.setAttribute('aria-current','location');
+            else link.removeAttribute('aria-current');
         });
-    }, { rootMargin: '-20% 0px -60% 0px' });
-
-    targets.forEach(t => spy.observe(t));
+    }
+    updateNav();
+    window.addEventListener('scroll', updateNav, { passive: true });
 }
 
-/* --------------------------------------------------------------------------
-   3. Technical Dossier (Résumé Modal & Clipboard)
-   -------------------------------------------------------------------------- */
-function toMarkdown(data) {
-    if (!data) return '';
-    const { personal, social, about, outcomes, projects, experience, skills, education, certifications } = data;
-    const out = [];
-
-    out.push(`# ${personal.name}`);
-    out.push(`**${personal.title} — ${personal.company}**`);
-    out.push(`- Location: ${personal.location}`);
-    out.push(`- Email: ${personal.email}`);
-    out.push(`- LinkedIn: ${social.linkedin}`);
-    out.push(`- GitHub: ${social.github}`);
-    out.push('');
-
-    out.push('## Architectural Focus');
-    out.push(about.profile);
-    out.push('');
-
-    out.push('## Enterprise Validation Outcomes');
-    outcomes.forEach(o => out.push(`- **${o.value} ${o.label}**: ${o.note}`));
-    out.push('');
-
-    out.push('## Production Experience');
-    experience.forEach(job => {
-        out.push(`### ${job.title} — ${job.company}`);
-        out.push(`${job.location} | ${job.startDate} – ${job.endDate}`);
-        job.points.forEach(point => out.push(`- ${point}`));
-        out.push('');
-    });
-
-    out.push('## Shipped Systems');
-    projects.forEach(p => {
-        const links = [p.liveUrl && `Live: ${p.liveUrl}`, p.githubUrl && `Repo: ${p.githubUrl}`].filter(Boolean).join(' | ');
-        out.push(`### ${p.title} (${p.kicker})`);
-        out.push(p.description);
-        if (links) out.push(`Links: ${links}`);
-        out.push(`Stack: ${p.tags.join(', ')}`);
-        out.push('');
-    });
-
-    out.push('## Technical Matrix');
-    skills.forEach(group => out.push(`- **${group.name}**: ${group.items.join(', ')}`));
-    out.push('');
-
-    out.push('## Verified Cloud Credentials');
-    certifications.forEach(c => {
-        out.push(`- **${c.name}** — ${c.issuer} (${c.issueDate})${c.credentialUrl ? ` [Verify: ${c.credentialUrl}]` : ''}`);
-    });
-    out.push('');
-
-    out.push('## Academic Degrees');
-    education.forEach(e => out.push(`- **${e.degree}**, ${e.institution} (${e.startDate} – ${e.endDate})`));
-    out.push('');
-
-    return out.join('\n') + '\n';
-}
-
-function initResumeModal() {
-    const modal = $('#resume-modal');
-    if (!modal) return;
-
-    const openBtns = $$('[data-open-resume]');
-    const closeBtns = $$('[data-close-modal]');
-
-    const openModal = () => {
-        modal.classList.add('is-open');
-        modal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-    };
-
-    const closeModal = () => {
-        modal.classList.remove('is-open');
-        modal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-    };
-
-    openBtns.forEach(btn => btn.addEventListener('click', openModal));
-    closeBtns.forEach(btn => btn.addEventListener('click', closeModal));
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('is-open')) {
-            closeModal();
+const copy = document.querySelector('.email button');
+if (navigator.clipboard) {
+    copy.hidden = false;
+    let timeout;
+    copy.addEventListener('click', async () => {
+        const status = copy.nextElementSibling;
+        try {
+            await navigator.clipboard.writeText(copy.previousElementSibling.textContent.trim());
+            status.textContent = 'Copied';
+            copy.classList.add('copied');
+        } catch {
+            status.textContent = 'Select the address to copy it';
         }
+        clearTimeout(timeout);
+        timeout = setTimeout(() => {
+            status.textContent = '';
+            copy.classList.remove('copied');
+        }, 2400);
     });
-}
-
-function initCopyResume(data) {
-    if (!data) return;
-    const copyBtns = $$('[data-copy-resume]');
-
-    copyBtns.forEach(btn => {
-        const label = $('[data-copy-label]', btn) || btn;
-        const originalText = label.textContent;
-
-        btn.addEventListener('click', async () => {
-            let ok = false;
-            try {
-                const md = toMarkdown(data);
-                await navigator.clipboard.writeText(md);
-                ok = true;
-            } catch (err) {
-                const textarea = document.createElement('textarea');
-                textarea.value = toMarkdown(data);
-                textarea.style.position = 'fixed';
-                textarea.style.opacity = '0';
-                document.body.appendChild(textarea);
-                textarea.select();
-                try {
-                    ok = document.execCommand('copy');
-                } catch (e) {
-                    ok = false;
-                }
-                document.body.removeChild(textarea);
-            }
-
-            label.textContent = ok ? 'Copied to Clipboard' : 'Copy Failed';
-
-            setTimeout(() => {
-                label.textContent = originalText;
-            }, 2000);
-        });
-    });
-}
-
-/* --------------------------------------------------------------------------
-   4. Boot Initialization
-   -------------------------------------------------------------------------- */
-function boot() {
-    initDomainFilter();
-    initScrollSpy();
-    initResumeModal();
-    initCopyResume(PROFILE);
-
-    const yearEl = $('#year');
-    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-}
-
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot);
-} else {
-    boot();
 }

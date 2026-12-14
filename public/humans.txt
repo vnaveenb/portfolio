@@ -1,17 +1,11 @@
 /* TEAM */
-
-Name: Naveen Busiraju
-Full name: Venkata Naveen Busiraju
-Role: Gen AI Consultant at Atos
-Also: Full-Stack Engineer, Cloud Architect (GCP & AWS Certified)
+Name: Venkata Naveen Busiraju
+Role: Generative AI Engineer
 Site: https://naveenb.dev
 LinkedIn: https://www.linkedin.com/in/naveenbusiraju/
 GitHub: https://github.com/vnaveenb
-Twitter/X: https://x.com/naveenbusiraju1
-Location: London, UK / Chennai, IN
+Location: Chennai, India
 
 /* SITE */
-
-Standards: HTML5, CSS3, JavaScript
-Fonts: JetBrains Mono, Inter
-Motion: Three.js, GSAP ScrollTrigger, Lenis — self-hosted, opt-out in the header
+Standards: HTML5, CSS, JavaScript, Canvas 2D
+Fonts: Inter, IBM Plex Mono

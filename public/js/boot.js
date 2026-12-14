@@ -1,11 +1,5 @@
-/* Runs synchronously in <head>, before first paint.
- * Initializes theme tokens and preferences cleanly with zero text-hiding.
- */
-(function () {
-    try {
-        var root = document.documentElement;
-        root.classList.add('js-ready');
-    } catch (e) {
-        // Fallback gracefully
-    }
-})();
+// Apply an explicit preference before the first paint, even on slow connections.
+document.documentElement.classList.add('js');
+try {
+    if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+} catch { /* Storage is optional. */ }

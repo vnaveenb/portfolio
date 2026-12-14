@@ -1,0 +1,13 @@
+name: portfolio-v1-preview
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3531:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(res => process.exit(res.ok ? 0 : 1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 5s
+      retries: 3

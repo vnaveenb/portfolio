@@ -1,16 +1,11 @@
-FROM node:20.20.2-alpine
-
+FROM node:22-alpine
 WORKDIR /app
-
 COPY package*.json ./
-RUN npm ci --only=production
-
-COPY . .
-
-# Run as non-root user (Security Best Practice)
-RUN chown -R node:node /app
+RUN npm ci --omit=dev --no-fund --no-audit
+COPY index.js ./
+COPY lib ./lib
+COPY data ./data
+COPY public ./public
 USER node
-
 EXPOSE 3000
-
 CMD ["node", "index.js"]

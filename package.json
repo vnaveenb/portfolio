@@ -4,7 +4,8 @@
   "description": "Personal portfolio website",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js"
+    "start": "node index.js",
+    "test": "node --test"
   },
   "author": "Naveen Busiraju",
   "license": "ISC",

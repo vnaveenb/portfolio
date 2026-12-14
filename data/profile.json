@@ -2,202 +2,187 @@
   "personal": {
     "name": "Venkata Naveen Busiraju",
     "shortName": "Naveen Busiraju",
-    "title": "Gen AI Consultant",
-    "company": "Atos",
+    "discipline": "Generative AI Engineer",
+    "location": "Chennai, India",
     "email": "naveenbusiraju@gmail.com",
-    "phone": "+91 9493534035",
-    "careerStartDate": "2019-11-01",
-    "location": "London, UK · Chennai, IN",
-    "availability": "Open to Gen AI consulting — London / Chennai",
-    "intro": "I build LLM systems and the plumbing that keeps them standing: retrieval over messy documents, multi-agent workflows, and the routers, queues and budgets underneath. Everything below is running somewhere."
+    "intro": "I build AI agents, retrieval systems, and the cloud infrastructure that keeps them running in production."
   },
   "social": {
     "linkedin": "https://www.linkedin.com/in/naveenbusiraju/",
-    "twitter": "https://x.com/naveenbusiraju1",
-    "github": "https://github.com/vnaveenb"
+    "github": "https://github.com/vnaveenb",
+    "twitter": "https://x.com/naveenbusiraju1"
   },
-  "projects": [
-    {
-      "id": "agentic-app-builder",
-      "title": "Agentic App Builder",
-      "kicker": "Idea in, running app out",
-      "description": "Describe an app in a sentence and four LLM agents — planner, developer, tester, reviewer — pass it around a LangGraph state machine until the code passes its own tests. The result boots in a sandboxed subprocess behind a reverse proxy that feeds browser console errors back into the loop. Five runtimes: Python, Node, React, Angular, static.",
-      "liveUrl": "https://coder.naveenb.dev/",
-      "githubUrl": "https://github.com/vnaveenb/agentic-app-builder/",
-      "tags": ["LangGraph", "LangChain", "FastAPI", "SSE", "Docker", "Python 3.12"],
-      "scene": { "tier": 1, "kind": "builder" }
-    },
-    {
-      "id": "llm-model-fallback-router",
-      "title": "Model Fallback Router",
-      "kicker": "When the model you wanted is down",
-      "description": "Sits in front of your LLM providers. When one starts failing or breaches its latency SLA, a circuit breaker trips and traffic moves to the next model in the chain. The dashboard shows which model actually served each request.",
-      "liveUrl": "https://llm-router.naveenb.dev/",
-      "githubUrl": "https://github.com/vnaveenb/llm-model-fallback-router",
-      "tags": ["LiteLLM", "FastAPI", "Circuit Breaker", "Docker", "Python"],
-      "scene": { "tier": 1, "kind": "router" }
-    },
-    {
-      "id": "async-llm-inference-queue",
-      "title": "Async Inference Queue",
-      "kicker": "Backpressure before the meltdown",
-      "description": "A Redis-backed priority queue for LLM jobs. Workers pull by priority, backpressure kicks in before the queue runs away, and anything that exhausts its retries lands in a dead-letter queue you can actually inspect.",
-      "liveUrl": "https://llmqueue.naveenb.dev/",
-      "githubUrl": "https://github.com/vnaveenb/async-llm-inference-queue",
-      "tags": ["Redis", "FastAPI", "LiteLLM", "Docker", "Python"],
-      "scene": { "tier": 1, "kind": "queue" }
-    },
-    {
-      "id": "token-cost-budget-dashboard",
-      "title": "Token Cost Budget Dashboard",
-      "kicker": "Every call priced and attributed",
-      "description": "Prices each LLM call and attributes it to a team and a project. When a budget is spent the next request is refused rather than quietly billed. Works with any provider LiteLLM speaks to. 40 tests.",
-      "liveUrl": "https://cost.naveenb.dev/",
-      "githubUrl": "https://github.com/vnaveenb/token-cost-budget-dashboard",
-      "tags": ["LiteLLM", "FastAPI", "SQLite", "Budget Enforcement", "Python"],
-      "scene": {
-        "tier": 2,
-        "shape": "ledger",
-        "nodes": ["call", "price", "attribute", "budget", "refuse"],
-        "edges": [[0, 1], [1, 2], [2, 3], [3, 4], [3, 0]]
-      }
-    },
-    {
-      "id": "rag-eval-suite",
-      "title": "RAG Eval Suite",
-      "kicker": "Did that retrieval change help?",
-      "description": "Scores a RAG pipeline on faithfulness, answer relevancy, context precision and recall with RAGAS, so a retrieval tweak stops being a matter of opinion. Local sentence-transformers embeddings, ChromaDB behind it, FastAPI in front.",
-      "liveUrl": null,
-      "githubUrl": "https://github.com/vnaveenb/rag-eval-suite",
-      "tags": ["RAG", "RAGAS", "ChromaDB", "LiteLLM", "FastAPI"],
-      "scene": {
-        "tier": 2,
-        "shape": "fan",
-        "nodes": ["query", "retrieve", "answer", "faithful", "relevant", "precision", "recall"],
-        "edges": [[0, 1], [1, 2], [2, 3], [2, 4], [2, 5], [2, 6]]
-      }
-    },
-    {
-      "id": "agent-tool-calls-retries",
-      "title": "Agent Tool Calls & Retries",
-      "kicker": "A ReAct loop that survives a flaky tool",
-      "description": "A ReAct loop built on native function calling, with exponential backoff when a tool fails and a JSON trace of every step the agent took. Swap the model without touching the agent. Ships LangGraph, CrewAI and Google A2A adapters. 31 tests.",
-      "liveUrl": "https://agent.naveenb.dev/",
-      "githubUrl": "https://github.com/vnaveenb/agent-tool-calls-retries",
-      "tags": ["ReAct Agent", "LiteLLM", "LangGraph", "CrewAI", "FastAPI"],
-      "scene": {
-        "tier": 2,
-        "shape": "loop",
-        "nodes": ["prompt", "think", "tool", "observe", "retry", "answer"],
-        "edges": [[0, 1], [1, 2], [2, 3], [3, 1], [2, 4], [4, 2], [1, 5]]
-      }
-    },
-    {
-      "id": "carbon-calculator",
-      "title": "Carbon Calculator Platform",
-      "kicker": "Lifecycle carbon for a laptop fleet",
-      "description": "Works out the lifecycle carbon of a laptop fleet: ingests vendor spec data, applies country-level grid emission factors, and gives people comparison dashboards, with admin controls behind role-based access.",
-      "liveUrl": "https://carbon.naveenb.dev/",
-      "githubUrl": "https://github.com/vnaveenb/carbon-calculator",
-      "tags": ["Node.js", "Express", "MySQL", "Docker", "GitHub Actions"],
-      "scene": {
-        "tier": 2,
-        "shape": "stack",
-        "nodes": ["vendor data", "emission factors", "lifecycle model", "dashboards", "admin"],
-        "edges": [[0, 2], [1, 2], [2, 3], [2, 4]]
-      }
-    },
-    {
-      "id": "genai-roadmap",
-      "title": "GenAI Roadmap",
-      "kicker": "The roadmap, on a phone",
-      "description": "A mobile-first study companion for working through the GenAI roadmap — structure and progress tracking on the device you actually have on you.",
-      "liveUrl": "https://roadmap.naveenb.dev/",
-      "githubUrl": null,
-      "tags": ["GenAI", "Mobile-first", "Education"],
-      "scene": {
-        "tier": 2,
-        "shape": "path",
-        "nodes": ["basics", "embeddings", "RAG", "agents", "eval", "ship"],
-        "edges": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]]
-      }
-    }
-  ],
-  "about": {
-    "profile": "Gen AI Consultant at Atos, five years in. I moved from cloud and full-stack delivery into building generative AI for enterprises, which in practice means the unphotogenic half: long-context retrieval over real documents that were never meant to be parsed, multi-agent workflows with schema enforcement and fault tolerance, and OCR-plus-LLM pipelines accurate enough to write into an ERP. I still build the stack around it — Java, Spring Boot, Node.js, Angular, Python — and ship it on GCP and AWS with Docker, Kubernetes and GitHub Actions."
-  },
-  "outcomes": [
-    { "value": "65%", "label": "less review time", "note": "long-context RAG over course material, checked against a data-quality checklist" },
-    { "value": "55%", "label": "faster AR resolution", "note": "email agent that classifies, extracts and validates invoice data" },
-    { "value": "96%", "label": "field-level accuracy", "note": "OCR into Llama-3 into agent validation, ERP-ready JSON out" }
+  "about": [
+    "I’m a generative AI engineer based in Chennai, India, with over five years in software engineering. I started out building Java services in Tirunelveli. A master’s in computer science took me to London, where I began working on language models and document processing at Atos.",
+    "The problems I keep coming back to are practical ones. How do you trace an answer back to a document? What happens when a model misses an invoice field, or a tool times out? Those questions shape both my enterprise work and the projects I share on GitHub.",
+    "Outside work, you’ll usually find me cooking or watching a sci-fi film."
   ],
   "experience": [
     {
+      "title": "Lead Gen AI Engineer",
+      "company": "U.S. Bank",
+      "location": "Chennai, India",
+      "start": "2026-12-23",
+      "points": []
+    },
+    {
+      "title": "Senior Analyst",
+      "company": "LatentView Analytics",
+      "location": "Chennai, India",
+      "start": "2026-10",
+      "end": "2026-12-22",
+      "points": [
+        "Developed Customer 360 recommendations for a global automotive client using sentiment, behaviour and risk signals.",
+        "Worked on customer loyalty analytics and designed AI agents that connect Microsoft Copilot and CRM platforms with enterprise data."
+      ]
+    },
+    {
       "title": "Gen AI Consultant",
       "company": "Atos",
-      "location": "London, UK",
-      "startDate": "Dec 2023",
-      "endDate": "Present",
-      "isCurrent": true,
+      "location": "Chennai, India",
+      "start": "2026-04",
+      "end": "2026-09",
+      "previousRole": {
+        "title": "Gen AI Application Developer",
+        "location": "London, UK",
+        "start": "2023-12",
+        "end": "2026-03"
+      },
       "points": [
-        "Built a long-context RAG system over course material — PDF, DOCX, PPTX, XLSX — that checks it against a data-quality checklist and files the compliance report to SharePoint. Review time down 65%.",
-        "Shipped an accounts-receivable email agent that classifies mail, pulls invoice data out of the attachments and validates it before anyone sees it. Resolution time down 55%.",
-        "Built the pipeline underneath: OCR with pdfplumber and pytesseract, Llama-3 prompting, then an agent validation pass. 96% field-level accuracy, ERP-ready JSON out.",
-        "Orchestrated it on LangGraph and MCP with separate retrieval, validation, synthesis and orchestration agents, schema enforcement and fault tolerance throughout.",
-        "Ran the delivery side too: Docker, Kubernetes and GitHub Actions onto GCP and AWS, plus Angular and Node.js migrations off the legacy architecture."
+        "Built a long-context retrieval system with Azure OpenAI, LangChain and LangGraph that checked course materials against a data quality checklist. The system published compliance reports to SharePoint and cut review time by 65%.",
+        "Automated accounts receivable email triage and invoice validation, reducing resolution time by 55%. Combined OCR, Llama 3 and agent checks to extract invoice fields with 96% accuracy.",
+        "Coordinated retrieval, validation and reporting agents with LangGraph and MCP. Tested LoRA and QLoRA for document Q&A and deployed models on GCP and AWS."
       ]
     },
     {
       "title": "Associate Consultant",
       "company": "Atos",
-      "location": "Chennai, IN / Remote",
-      "startDate": "Nov 2019",
-      "endDate": "Jan 2022",
-      "isCurrent": false,
+      "location": "Tirunelveli, India",
+      "start": "2019-11",
+      "end": "2022-01",
       "points": [
-        "Ran continuous integration on GCP with GitHub Actions, Docker and Kubernetes.",
-        "Moved legacy projects onto Angular and Node.js, and Dockerised microservices so development and production stopped disagreeing.",
-        "Wrote Java Spring Boot services on GCP for the decarbonisation project."
+        "Built Spring Boot services for a decarbonisation project, migrated legacy applications to Angular and Node.js, and automated deployments to Google Cloud with GitHub Actions, Docker and Kubernetes."
       ]
     }
   ],
+  "outcomes": [
+    { "value": "65%", "label": "less time reviewing course materials" },
+    { "value": "55%", "label": "less time resolving receivables" },
+    { "value": "96%", "label": "accuracy on invoice fields" }
+  ],
+  "projects": [
+    {
+      "id": "agentic-app-builder",
+      "liveUrl": "https://coder.naveenb.dev/",
+      "title": "Agentic App Builder",
+      "summary": "Four AI agents turn a brief into a tested web app with a live preview.",
+      "question": "How can an agent check the app it just built?",
+      "detail": "A planner breaks down the brief. A developer writes the code, a tester runs it, and a reviewer checks the result. When tests fail, LangGraph sends the errors back to the developer for another pass.",
+      "decision": "I run the preview in an isolated subprocess and feed browser console errors back into the loop. That catches issues that only show up when the app runs.",
+      "tags": ["LangGraph", "FastAPI", "Docker", "Python"]
+    },
+    {
+      "id": "data-query-agent",
+      "liveUrl": "https://sql.naveenb.dev/",
+      "title": "Data Query Agent",
+      "summary": "Ask a question in plain English and follow the SQL from draft to verified result.",
+      "question": "Can you check the answer behind a chart?",
+      "detail": "The agent retrieves relevant tables and relationships, writes SQL, validates it and checks the result against the question. The demo uses 19 synthetic healthcare tables.",
+      "decision": "Queries run under a read-only PostgreSQL role. A React interface shows the SQL drafts and verification steps so you can inspect how the answer was produced.",
+      "tags": ["PostgreSQL", "pgvector", "React", "FastAPI"]
+    },
+    {
+      "id": "rag-fastapi-stack-chatbot",
+      "liveUrl": "https://rag.naveenb.dev/",
+      "title": "RAG Chatbot",
+      "summary": "Ask questions about scanned documents and trace answers back to the source.",
+      "question": "How do you check a claim in a scanned PDF?",
+      "detail": "Docling and Tesseract extract text and tables from uploads. The chatbot retrieves the relevant passages, ranks them and cites the original documents alongside its answer.",
+      "decision": "Document processing runs in Celery so uploads don’t block the chat. Each user has a separate document collection, and web search is off by default.",
+      "tags": ["FastAPI", "pgvector", "Celery", "React"]
+    },
+    {
+      "id": "rag-eval-suite",
+      "title": "RAG Eval Suite",
+      "summary": "Measure how a change to retrieval affects the quality of generated answers.",
+      "question": "Did retrieval improve, or did the answer just change?",
+      "detail": "The suite measures faithfulness, answer relevance, context precision and context recall with RAGAS. Separating retrieval quality from answer quality helps locate the failure.",
+      "decision": "Sentence Transformers creates embeddings locally. ChromaDB stores them, and LiteLLM lets me swap the answering model while keeping retrieval fixed.",
+      "tags": ["RAGAS", "ChromaDB", "LiteLLM", "FastAPI"]
+    },
+    {
+      "id": "llm-model-fallback-router",
+      "liveUrl": "https://llm-router.naveenb.dev/",
+      "title": "Model Fallback Router",
+      "summary": "Route requests around slow or unavailable language models.",
+      "question": "What happens when the first provider times out?",
+      "detail": "The router tries the next model and opens a circuit breaker after repeated failures. A dashboard shows latency, errors and which provider served each request.",
+      "decision": "Priority, round-robin and latency-weighted routing share one interface. Mock mode lets you test failover without a provider key.",
+      "tags": ["LiteLLM", "FastAPI", "SQLite"]
+    },
+    {
+      "id": "async-llm-inference-queue",
+      "liveUrl": "https://llmqueue.naveenb.dev/",
+      "title": "Async Inference Queue",
+      "summary": "Prioritise inference jobs and inspect requests that exhaust their retries.",
+      "question": "What happens when demand outpaces inference?",
+      "detail": "A Redis queue separates submitting a job from waiting for a model. Workers process higher-priority jobs first and limit how many calls run at once.",
+      "decision": "The API slows incoming traffic when the queue fills. Jobs that run out of retries go to a separate queue for inspection and replay.",
+      "tags": ["Redis", "FastAPI", "LiteLLM"]
+    },
+    {
+      "id": "token-cost-budget-dashboard",
+      "liveUrl": "https://cost.naveenb.dev/",
+      "title": "Token Cost Dashboard",
+      "summary": "Track model spend by team and project, with per-request budget checks.",
+      "question": "Which project spent the budget?",
+      "detail": "Each request records input and output tokens, the model used and the cost. The dashboard groups usage by team and project.",
+      "decision": "The service enforces quotas at request time so a runaway loop can be stopped before the next billing cycle.",
+      "tags": ["SQLite", "LiteLLM", "FastAPI"]
+    },
+    {
+      "id": "agent-tool-calls-retries",
+      "liveUrl": "https://agent.naveenb.dev/",
+      "title": "Agent Tool Calls & Retries",
+      "summary": "A ReAct agent that retries failed tools and records every step.",
+      "question": "How do you debug a tool that fails intermittently?",
+      "detail": "The model selects a tool, receives its result and decides what to do next. Transient failures trigger retries with exponential backoff.",
+      "decision": "Each run saves a JSON trace with timestamps and latency. A step limit keeps a failed task from running indefinitely.",
+      "tags": ["Python", "ReAct", "LiteLLM"]
+    },
+    {
+      "id": "carbon-calculator",
+      "liveUrl": "https://carbon.naveenb.dev/",
+      "title": "Carbon Calculator",
+      "summary": "Compare the lifecycle emissions of laptop fleets across countries.",
+      "question": "How does location change a laptop’s footprint?",
+      "detail": "The calculator combines vendor specifications with local electricity grid emission factors. Comparison dashboards show how different hardware choices affect fleet emissions.",
+      "decision": "Role-based access separates managing the underlying data from browsing the comparisons.",
+      "tags": ["Node.js", "MySQL", "Docker"]
+    },
+    {
+      "id": "genai-roadmap",
+      "liveUrl": "https://roadmap.naveenb.dev/",
+      "title": "GenAI Roadmap",
+      "summary": "A mobile study companion for learning generative AI.",
+      "question": "Where did I leave off?",
+      "detail": "A learning path connects the basics of generative AI with embeddings, retrieval, agents and evaluation.",
+      "decision": "The mobile layout keeps progress tracking alongside each topic so it’s easy to pick up a study session on a phone.",
+      "tags": ["Education", "Mobile web"],
+      "hasSource": false
+    }
+  ],
   "skills": [
-    { "name": "Languages", "items": ["Python", "Java", "Node.js", "JavaScript", "Angular", "SQL"] },
-    { "name": "Gen AI", "items": ["LangChain", "LangGraph", "LlamaIndex", "Transformers", "HuggingFace", "RAGAS", "LiteLLM", "Azure OpenAI"] },
-    { "name": "ML", "items": ["PyTorch", "TensorFlow", "Scikit-Learn", "spaCy", "NLTK", "Pandas", "NumPy"] },
-    { "name": "Platform", "items": ["Docker", "Kubernetes", "Terraform", "GitHub Actions", "Jenkins", "Redis", "ChromaDB"] },
-    { "name": "Cloud", "items": ["Google Cloud", "AWS", "Azure AI Search"] }
+    { "name": "AI & retrieval", "items": ["Azure OpenAI", "LangChain", "LangGraph", "MCP", "RAG", "Hugging Face", "PyTorch", "RAGAS"] },
+    { "name": "Software & data", "items": ["Python", "SQL", "FastAPI", "Java", "Spring Boot", "Node.js", "Angular", "PostgreSQL"] },
+    { "name": "Cloud & delivery", "items": ["GCP", "AWS", "Azure", "Docker", "Kubernetes", "Terraform", "GitHub Actions"] }
   ],
   "education": [
-    {
-      "degree": "MSc Computer Science",
-      "institution": "University of East London",
-      "startDate": "Feb 2022",
-      "endDate": "Feb 2024"
-    },
-    {
-      "degree": "BTech Computer Science and Engineering",
-      "institution": "Gudlavalleru Engineering College",
-      "startDate": "Jul 2015",
-      "endDate": "Apr 2019"
-    }
+    { "degree": "MSc Computer Science", "institution": "University of East London", "dates": "Feb 2022 – Feb 2024" },
+    { "degree": "BTech Computer Science and Engineering", "institution": "Gudlavalleru Engineering College", "dates": "Jul 2015 – Apr 2019" }
   ],
   "certifications": [
-    {
-      "name": "AWS Certified DevOps Engineer – Professional",
-      "issuer": "Amazon Web Services",
-      "issueDate": "Feb 2025",
-      "expiryDate": "Feb 2028",
-      "credentialUrl": "https://www.credly.com/badges/9bae1e0a-7456-4fd9-b27e-8df2279c40aa"
-    },
-    {
-      "name": "Google Cloud Certified Associate Cloud Engineer",
-      "issuer": "Google Cloud",
-      "credentialId": "ZVW1QW",
-      "issueDate": "2021",
-      "expiryDate": null,
-      "credentialUrl": null
-    }
-  ],
-  "interests": ["Coding", "Sci-fi", "Cooking"]
+    { "name": "AWS Certified DevOps Engineer – Professional", "year": "2025", "url": "https://www.credly.com/badges/9bae1e0a-7456-4fd9-b27e-8df2279c40aa" },
+    { "name": "Google Cloud Certified Associate Cloud Engineer", "year": "2021", "id": "ZVW1QW" }
+  ]
 }
