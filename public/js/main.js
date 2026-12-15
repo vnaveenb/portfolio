@@ -28,7 +28,8 @@ document.addEventListener('keydown', event => {
     }
 });
 document.querySelector('.navigation').addEventListener('focusout', event => {
-    if (!event.currentTarget.contains(event.relatedTarget)) toggleMenu(false);
+    // A tap can blur a link before dispatching its click. Outside clicks close the menu above.
+    if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) toggleMenu(false);
 });
 
 const time = document.querySelector('.time');
@@ -41,20 +42,24 @@ if (time) {
     setInterval(tick, 15000);
 }
 
-if (typeof HTMLDialogElement !== 'undefined') {
-    document.querySelectorAll('[data-open]').forEach(link => {
-        const dialog = document.getElementById(link.dataset.open);
-        dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
-        dialog.addEventListener('click', event => {
-            if (event.target === dialog) dialog.close();
-        });
-        link.setAttribute('aria-haspopup', 'dialog');
-        link.addEventListener('click', event => {
-            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-            event.preventDefault();
-            dialog.showModal();
-        });
-    });
+// Opening a shared project URL should also reveal its engineering notes.
+function revealSection() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target) return;
+    const details = target.matches('details') ? target : target.querySelector(':scope:is(.project-entry,.spotlight) details');
+    if (details && !details.open) {
+        details.open = true;
+        target.scrollIntoView({behavior:'instant'});
+    }
+}
+revealSection();
+window.addEventListener('hashchange', revealSection);
+
+const simulation = document.querySelector('.routing');
+if (simulation) {
+    const button = simulation.querySelector('.fault-toggle');
+    button.hidden = false;
+    button.addEventListener('click', () => simulation.classList.toggle('timeout'));
 }
 
 if (document.querySelector('#projects')) {

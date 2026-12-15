@@ -5,7 +5,7 @@
     "discipline": "Generative AI Engineer",
     "location": "Chennai, India",
     "email": "naveenbusiraju@gmail.com",
-    "intro": "I build AI agents, retrieval systems, and the cloud infrastructure that keeps them running in production."
+    "intro": "I build AI agents and retrieval systems."
   },
   "social": {
     "linkedin": "https://www.linkedin.com/in/naveenbusiraju/",
@@ -39,6 +39,8 @@
     {
       "title": "Gen AI Consultant",
       "company": "Atos",
+      "id": "atos-gen-ai",
+      "highlight": "At Atos, my work cut course review time by 65%.",
       "location": "Chennai, India",
       "start": "2026-04",
       "end": "2026-09",
@@ -72,7 +74,19 @@
   ],
   "projects": [
     {
+      "id": "llm-model-fallback-router",
+      "liveUrl": "https://llm-router.naveenb.dev/",
+      "title": "Model Fallback Router",
+      "summary": "I built a router that retries the request with another model. If a provider keeps failing, the router skips it until it recovers.",
+      "question": "What happens when a model times out?",
+      "detail": "The router records each attempt and stops once it gets a response or reaches the attempt limit. The dashboard shows latency, errors and which model answered.",
+      "decision": "I keep routing policy separate from retries. That lets me switch between priority, round-robin and latency-based routing without changing how the router handles timeouts.",
+      "tags": ["LiteLLM", "FastAPI", "SQLite"]
+    },
+    {
       "id": "agentic-app-builder",
+      "featured": true,
+      "category": "Agents & retrieval",
       "liveUrl": "https://coder.naveenb.dev/",
       "title": "Agentic App Builder",
       "summary": "Four AI agents turn a brief into a tested web app with a live preview.",
@@ -83,6 +97,8 @@
     },
     {
       "id": "data-query-agent",
+      "featured": true,
+      "category": "Agents & retrieval",
       "liveUrl": "https://sql.naveenb.dev/",
       "title": "Data Query Agent",
       "summary": "Ask a question in plain English and follow the SQL from draft to verified result.",
@@ -93,6 +109,8 @@
     },
     {
       "id": "rag-fastapi-stack-chatbot",
+      "featured": true,
+      "category": "Agents & retrieval",
       "liveUrl": "https://rag.naveenb.dev/",
       "title": "RAG Chatbot",
       "summary": "Ask questions about scanned documents and trace answers back to the source.",
@@ -103,6 +121,7 @@
     },
     {
       "id": "rag-eval-suite",
+      "category": "Agents & retrieval",
       "title": "RAG Eval Suite",
       "summary": "Measure how a change to retrieval affects the quality of generated answers.",
       "question": "Did retrieval improve, or did the answer just change?",
@@ -111,17 +130,8 @@
       "tags": ["RAGAS", "ChromaDB", "LiteLLM", "FastAPI"]
     },
     {
-      "id": "llm-model-fallback-router",
-      "liveUrl": "https://llm-router.naveenb.dev/",
-      "title": "Model Fallback Router",
-      "summary": "Route requests around slow or unavailable language models.",
-      "question": "What happens when the first provider times out?",
-      "detail": "The router tries the next model and opens a circuit breaker after repeated failures. A dashboard shows latency, errors and which provider served each request.",
-      "decision": "Priority, round-robin and latency-weighted routing share one interface. Mock mode lets you test failover without a provider key.",
-      "tags": ["LiteLLM", "FastAPI", "SQLite"]
-    },
-    {
       "id": "async-llm-inference-queue",
+      "category": "Infrastructure",
       "liveUrl": "https://llmqueue.naveenb.dev/",
       "title": "Async Inference Queue",
       "summary": "Prioritise inference jobs and inspect requests that exhaust their retries.",
@@ -132,6 +142,7 @@
     },
     {
       "id": "token-cost-budget-dashboard",
+      "category": "Infrastructure",
       "liveUrl": "https://cost.naveenb.dev/",
       "title": "Token Cost Dashboard",
       "summary": "Track model spend by team and project, with per-request budget checks.",
@@ -142,6 +153,7 @@
     },
     {
       "id": "agent-tool-calls-retries",
+      "category": "Infrastructure",
       "liveUrl": "https://agent.naveenb.dev/",
       "title": "Agent Tool Calls & Retries",
       "summary": "A ReAct agent that retries failed tools and records every step.",
@@ -152,6 +164,7 @@
     },
     {
       "id": "carbon-calculator",
+      "category": "Other tools",
       "liveUrl": "https://carbon.naveenb.dev/",
       "title": "Carbon Calculator",
       "summary": "Compare the lifecycle emissions of laptop fleets across countries.",
@@ -162,6 +175,7 @@
     },
     {
       "id": "genai-roadmap",
+      "category": "Other tools",
       "liveUrl": "https://roadmap.naveenb.dev/",
       "title": "GenAI Roadmap",
       "summary": "A mobile study companion for learning generative AI.",

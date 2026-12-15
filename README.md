@@ -16,7 +16,8 @@ For Node.js 22 development, use `npm ci`, `npm test` and `npm start`. The defaul
 
 ## Content
 
-- `data/profile.json` contains the profile, experience and project descriptions. The first three projects are featured on the homepage. The illustrations in `lib/figures.js` use their repository IDs.
+- `data/profile.json` contains the profile, experience and project descriptions. Set `featured` on the three projects shown on the homepage and résumé. The illustrations in `lib/figures.js` use their repository IDs. Keep projects in display order, with the router first and the remaining entries grouped by `category`. The structured list follows that order.
+- The router diagram in `lib/router-study.js` simulates a timeout in the browser without calling a model. The Live demo link opens the actual application. Each project’s notes can be shared using `/projects#<repository-id>`.
 - `lib/career.js` evaluates the current and next roles on each request in the Asia/Kolkata time zone. The final day at LatentView is 22 December 2026. U.S. Bank becomes current on 23 December 2026. The server, social previews, structured data and résumé download share the same selection.
 - `scripts/resume.py` builds two public, one-page PDFs without a phone number. After editing the profile, install ReportLab with `python -m pip install reportlab` and regenerate with `python scripts/resume.py`. Keep both outputs in `data/`. Only `/resume.pdf` is served.
 - `public/js/study.js` draws three parametric curves. Motion pauses off-screen and starts paused when reduced motion is requested. The first study has a static fallback for browsers without JavaScript.

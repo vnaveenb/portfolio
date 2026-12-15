@@ -40,6 +40,8 @@ test('career switches at midnight in Chennai with no restart', () => {
                 assert.match(html, /22 Dec 2026/);
                 assert.match(html, /23 Dec 2026/);
                 assert.equal(html.includes('Upcoming'), state === before);
+                const edition = state === before ? 'upcoming' : 'current';
+                assert.ok(html.includes(`href="/resume.pdf?v=${edition}"`));
             }
         }
     }
@@ -87,9 +89,12 @@ test('only the active public PDF is downloadable and missing pages return 404', 
     const edition = career(profile).next ? 'upcoming' : 'current';
     const file = path.join(__dirname, '..', 'data', 'resume-' + edition + '.pdf');
     assert.deepEqual(Buffer.from(await response.arrayBuffer()), fs.readFileSync(file));
+    const alternate = edition === 'upcoming' ? 'current' : 'upcoming';
+    const requested = await fetch(base + '/resume.pdf?v=' + alternate);
+    assert.deepEqual(Buffer.from(await requested.arrayBuffer()), fs.readFileSync(file));
 });
 
-test('demos match each project on the homepage, in dialogs and in the archive', async () => {
+test('homepage and archive link to the correct project demos, sources and notes', async () => {
     const home = await (await fetch(base + '/')).text();
     const archive = await (await fetch(base + '/projects')).text();
     const items = structuredData(archive).find(node => node['@type'] === 'CollectionPage').mainEntity.itemListElement;
@@ -97,6 +102,12 @@ test('demos match each project on the homepage, in dialogs and in the archive', 
     for (const [i, project] of profile.projects.entries()) {
         const section = archive.split(`<article id="${project.id}"`)[1].split('</article>')[0];
         const item = items[i].item;
+        assert.equal(item.name, project.title);
+        assert.equal(item.url, site + '/projects#' + project.id);
+        assert.equal(home.includes('href="/projects#' + project.id + '"'), !!project.featured);
+        assert.ok(section.includes(project.question));
+        assert.ok(section.includes(project.detail));
+        assert.ok(section.includes(project.decision));
         assert.equal(item.workExample?.url, project.liveUrl);
         assert.equal(section.includes('>Live demo '), Boolean(project.liveUrl));
         assert.equal(section.includes('GitHub source'), project.hasSource !== false);
@@ -104,10 +115,31 @@ test('demos match each project on the homepage, in dialogs and in the archive', 
         const link = `href="${project.liveUrl}" target="_blank" rel="noopener noreferrer"`;
         assert.equal(new URL(project.liveUrl).protocol, 'https:');
         assert.ok(section.includes(link));
-        assert.equal(home.split(link).length - 1, i < 3 ? 2 : 0);
+        assert.equal(home.split(link).length - 1, project.featured ? 1 : 0);
         assert.ok(!urls.has(project.liveUrl));
         urls.add(project.liveUrl);
     }
     assert.equal(urls.size, 9);
     assert.equal(profile.projects.find(p => p.id === 'rag-fastapi-stack-chatbot').liveUrl, 'https://rag.naveenb.dev/');
+});
+
+test('the router illustration, topics and work evidence have accessible destinations', () => {
+    const state = career(profile);
+    const home = render(profile, state);
+    const archive = render(profile, state, '/projects');
+    const proof = state.roles.find(role => role.highlight);
+    assert.equal(proof.company, 'Atos');
+    assert.ok(home.includes(`href="#${proof.id}">${proof.highlight}</a>`));
+    assert.ok(home.includes(`<details id="${proof.id}" open>`));
+    assert.ok(!archive.includes(proof.highlight));
+    assert.equal(archive.match(/class="routing"/g).length, 1);
+    assert.match(archive, /Simulate timeout/);
+    assert.match(archive, /Reset simulation/);
+    assert.equal(archive.match(/<article id=/g).length, profile.projects.length);
+    const ids = [...archive.matchAll(/<article id="([^"]+)"/g)].map(match => match[1]);
+    assert.deepEqual(ids, profile.projects.map(p => p.id));
+    for (const [, id] of archive.matchAll(/href="#([^"]+)"/g)) {
+        assert.ok(archive.includes(`id="${id}"`), id);
+    }
+    assert.equal(profile.projects.filter(project => project.featured).length, 3);
 });

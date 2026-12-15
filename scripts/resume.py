@@ -97,7 +97,9 @@ def generate(upcoming):
         y -= 6
 
     heading("Selected projects")
-    for project in profile["projects"][:3]:
+    for project in profile["projects"]:
+        if not project.get("featured"):
+            continue
         url = profile["social"]["github"] + "/" + project["id"]
         end = line(project["title"], size=10.5, bold=True, url=url)
         line("  /  " + " · ".join(project["tags"]), end, 9.7, accent, url=url)
